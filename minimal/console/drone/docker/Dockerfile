@@ -1,5 +1,5 @@
 # https://soulteary.com/2021/04/17/use-docker-to-build-drone-ci-without-functional-limitations.html
-FROM golang:1.20.2-alpine3.16 AS Builder
+FROM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS Builder
 # RUN sed -i 's/https:\/\/dl-cdn.alpinelinux.org/http:\/\/mirrors.tuna.tsinghua.edu.cn/' /etc/apk/repositories && \
     # echo "Asia/Shanghai" > /etc/timezone
 RUN apk add build-base && \
@@ -22,13 +22,13 @@ ENV REPO="github.com/drone/drone"
 RUN go build -ldflags "-extldflags \"-static\"" -tags="nolimit" ${REPO}/cmd/drone-server
 
 # https://github.com/harness/drone/blob/master/docker/Dockerfile.server.linux.amd64
-FROM alpine:3.16.0 AS Certs
+FROM alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS Certs
 # RUN sed -i 's/https:\/\/dl-cdn.alpinelinux.org/http:\/\/mirrors.tuna.tsinghua.edu.cn/' /etc/apk/repositories && \
     # echo "Asia/Shanghai" > /etc/timezone
 RUN apk add -U --no-cache ca-certificates
 
 
-FROM alpine:3.16.0
+FROM alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 EXPOSE 80 443
 VOLUME /data
 

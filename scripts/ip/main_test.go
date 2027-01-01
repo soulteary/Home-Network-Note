@@ -199,9 +199,8 @@ func TestProcessPipe(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if !(bytes.Contains(success, []byte("91.216.83.0/2491.216.84.0/23")) &&
-		bytes.Contains(success, []byte("91.216.83.0/2491.216.84.0/23"))) {
-		t.Fatal("content output is incorrect")
+	if string(success) != "91.216.83.0/24\n91.216.84.0/23\n" {
+		t.Fatalf("unexpected CIDR lines %q", success)
 	}
 
 	if !bytes.Contains(fail, []byte("Need to use linux shell pipe method to use")) {
